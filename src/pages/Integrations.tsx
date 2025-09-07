@@ -129,6 +129,7 @@ const Integrations = () => {
                     alignItems={{ base: "flex-start", lg: "center" }}
                     gap={{ base: 6, lg: 8 }}
                     mb={8}
+                    pt={{ base: 8, md: 12 }}
                   >
                     <Box flex="1">
                       <Text

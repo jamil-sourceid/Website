@@ -165,6 +165,13 @@ export const integrationTools: IntegrationTool[] = [
     logoUrl: 'https://logo.clearbit.com/asurint.com'
   },
   {
+    id: 'ashby',
+    name: 'Ashby',
+    description: 'Modern applicant tracking system and recruiting software',
+    category: 'CRM / ATS',
+    logoUrl: 'https://logo.clearbit.com/ashbyhq.com'
+  },
+  {
     id: 'atipica',
     name: 'Atipica',
     description: 'Global talent sourcing and recruitment platform',
@@ -268,6 +275,13 @@ export const integrationTools: IntegrationTool[] = [
     description: 'Job distribution and recruitment marketing platform',
     category: 'Job Boards',
     logoUrl: 'https://logo.clearbit.com/broadbean.com'
+  },
+  {
+    id: 'bullhorn',
+    name: 'Bullhorn',
+    description: 'Leading applicant tracking system and CRM for staffing agencies',
+    category: 'CRM / ATS',
+    logoUrl: 'https://logo.clearbit.com/bullhorn.com'
   },
   {
     id: 'built-for-teams',
@@ -529,6 +543,13 @@ export const integrationTools: IntegrationTool[] = [
     logoUrl: 'https://logo.clearbit.com/evercheck.com'
   },
   {
+    id: 'brevo',
+    name: 'Brevo',
+    description: 'Email marketing and automation platform for sequencing',
+    category: 'Email & Productivity',
+    logoUrl: 'https://logo.clearbit.com/brevo.com'
+  },
+  {
     id: 'exchange-microsoft-365',
     name: 'Exchange (Microsoft 365)',
     description: 'Microsoft email and productivity suite',
@@ -627,6 +648,13 @@ export const integrationTools: IntegrationTool[] = [
     logoUrl: 'https://logo.clearbit.com/google.com'
   },
   {
+    id: 'greenhouse',
+    name: 'Greenhouse',
+    description: 'Comprehensive recruiting and applicant tracking system',
+    category: 'CRM / ATS',
+    logoUrl: 'https://logo.clearbit.com/greenhouse.io'
+  },
+  {
     id: 'grayscale',
     name: 'Grayscale',
     description: 'Candidate messaging and texting platform',
@@ -711,6 +739,13 @@ export const integrationTools: IntegrationTool[] = [
     logoUrl: 'https://logo.clearbit.com/icetrak.com'
   },
   {
+    id: 'icims',
+    name: 'iCIMS',
+    description: 'Talent acquisition and applicant tracking system',
+    category: 'CRM / ATS',
+    logoUrl: 'https://logo.clearbit.com/icims.com'
+  },
+  {
     id: 'ifttt',
     name: 'IFTTT',
     description: 'Connect apps and automate workflows with applets',
@@ -774,11 +809,32 @@ export const integrationTools: IntegrationTool[] = [
     logoUrl: 'https://logo.clearbit.com/jsfirm.com'
   },
   {
+    id: 'jazzhr',
+    name: 'JazzHR',
+    description: 'Simple and powerful applicant tracking system',
+    category: 'CRM / ATS',
+    logoUrl: 'https://logo.clearbit.com/jazzhr.com'
+  },
+  {
     id: 'jobfeed',
     name: 'JobFeed',
     description: 'Automated job posting and distribution platform',
     category: 'Job Boards',
     logoUrl: 'https://logo.clearbit.com/jobfeed.com'
+  },
+  {
+    id: 'jobdiva',
+    name: 'JobDiva',
+    description: 'Comprehensive recruitment management and ATS platform',
+    category: 'CRM / ATS',
+    logoUrl: 'https://logo.clearbit.com/jobdiva.com'
+  },
+  {
+    id: 'jobvite',
+    name: 'Jobvite',
+    description: 'Unified talent acquisition and onboarding platform',
+    category: 'CRM / ATS',
+    logoUrl: 'https://logo.clearbit.com/jobvite.com'
   },
   {
     id: 'just-engineers',
@@ -821,6 +877,13 @@ export const integrationTools: IntegrationTool[] = [
     description: 'Compliance and assessment platform',
     category: 'Skills Assessment / Testing',
     logoUrl: 'https://logo.clearbit.com/lawlogix.com'
+  },
+  {
+    id: 'lever',
+    name: 'Lever',
+    description: 'Modern applicant tracking system for teams',
+    category: 'CRM / ATS',
+    logoUrl: 'https://logo.clearbit.com/lever.co'
   },
   {
     id: 'linkedin',
@@ -984,6 +1047,13 @@ export const integrationTools: IntegrationTool[] = [
     logoUrl: 'https://logo.clearbit.com/onespan.com'
   },
   {
+    id: 'chatgpt',
+    name: 'ChatGPT',
+    description: 'AI-powered conversational assistant for content creation and analysis',
+    category: 'AI',
+    logoUrl: 'https://logo.clearbit.com/openai.com'
+  },
+  {
     id: 'openai',
     name: 'OpenAI',
     description: 'AI and machine learning platform',
@@ -1087,6 +1157,20 @@ export const integrationTools: IntegrationTool[] = [
     description: 'Military and veteran job board',
     category: 'Job Boards',
     logoUrl: 'https://logo.clearbit.com/recruitmilitary.com'
+  },
+  {
+    id: 'recruitee',
+    name: 'Recruitee',
+    description: 'Simple and powerful recruiting software',
+    category: 'CRM / ATS',
+    logoUrl: 'https://logo.clearbit.com/recruitee.com'
+  },
+  {
+    id: 'recruiterflow',
+    name: 'Recruiterflow',
+    description: 'Modern applicant tracking and CRM platform',
+    category: 'CRM / ATS',
+    logoUrl: 'https://logo.clearbit.com/recruiterflow.com'
   },
   {
     id: 'resume-library',
@@ -1299,6 +1383,13 @@ export const integrationTools: IntegrationTool[] = [
     logoUrl: 'https://logo.clearbit.com/una.com'
   },
   {
+    id: 'vincere',
+    name: 'Vincere',
+    description: 'Recruitment CRM and applicant tracking system',
+    category: 'CRM / ATS',
+    logoUrl: 'https://logo.clearbit.com/vincere.io'
+  },
+  {
     id: 'vensure',
     name: 'Vensure',
     description: 'HR and payroll services platform',
@@ -1339,6 +1430,13 @@ export const integrationTools: IntegrationTool[] = [
     description: 'Business VoIP and communication services',
     category: 'VOIP & Communication',
     logoUrl: 'https://logo.clearbit.com/vonage.com'
+  },
+  {
+    id: 'workable',
+    name: 'Workable',
+    description: 'Cloud-based recruiting software and ATS platform',
+    category: 'CRM / ATS',
+    logoUrl: 'https://logo.clearbit.com/workable.com'
   },
   {
     id: 'workday-custom-sync',

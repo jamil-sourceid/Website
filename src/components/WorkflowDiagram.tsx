@@ -13,18 +13,26 @@ import {
   NodeTypes,
   BackgroundVariant,
   Panel,
+  Handle,
+  Position,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { Box, Button, VStack, HStack, Text, Badge, useColorModeValue } from '@chakra-ui/react';
 import { FaTrash } from 'react-icons/fa';
+import { IconButton } from '@chakra-ui/react';
 
 // Import integration tools data
 import { IntegrationTool } from '../data/integrationTools';
 
 // Custom node component for workflow tools
-const WorkflowNode = ({ data }: { data: any }) => {
+const WorkflowNode = ({ data, id, onDelete }: { data: any; id: string; onDelete?: (nodeId: string) => void }) => {
   const bgColor = useColorModeValue('white', 'gray.800');
   const borderColor = useColorModeValue('gray.200', 'gray.600');
+
+  const handleDelete = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onDelete?.(id);
+  };
 
   return (
     <Box
@@ -42,7 +50,55 @@ const WorkflowNode = ({ data }: { data: any }) => {
         transform: 'translateY(-2px)'
       }}
       transition="all 0.3s"
+      position="relative"
     >
+      {/* Connection Handles */}
+      <Handle
+        type="target"
+        position={Position.Left}
+        id="target-handle"
+        style={{
+          background: '#3182ce',
+          border: '2px solid white',
+          width: '14px',
+          height: '14px',
+          borderRadius: '50%',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
+          zIndex: 5
+        }}
+      />
+      <Handle
+        type="source"
+        position={Position.Right}
+        id="source-handle"
+        style={{
+          background: '#3182ce',
+          border: '2px solid white',
+          width: '14px',
+          height: '14px',
+          borderRadius: '50%',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
+          zIndex: 5
+        }}
+      />
+      {/* Delete Button */}
+      <IconButton
+        aria-label="Delete tool"
+        icon={<FaTrash />}
+        size="xs"
+        colorScheme="red"
+        variant="ghost"
+        position="absolute"
+        top={2}
+        right={2}
+        onClick={handleDelete}
+        _hover={{
+          bg: 'red.50',
+          color: 'red.600'
+        }}
+        zIndex={15}
+      />
+
       <VStack spacing={3} align="stretch">
         <HStack spacing={3}>
           <Box
@@ -96,10 +152,8 @@ const WorkflowNode = ({ data }: { data: any }) => {
   );
 };
 
-// Define node types
-const nodeTypes: NodeTypes = {
-  workflowNode: WorkflowNode,
-};
+// Define node types - will be created dynamically
+let nodeTypes: NodeTypes = {};
 
 // Start with empty workflow
 const initialNodes: Node[] = [];
@@ -113,6 +167,21 @@ interface WorkflowDiagramProps {
 export const WorkflowDiagram: React.FC<WorkflowDiagramProps> = ({ selectedTool, onToolAdded }) => {
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
+
+  // Create node types with delete callback
+  const deleteNode = useCallback((nodeId: string) => {
+    setNodes((nds) => nds.filter((node) => node.id !== nodeId));
+    setEdges((eds) => eds.filter((edge) => edge.source !== nodeId && edge.target !== nodeId));
+  }, [setNodes, setEdges]);
+
+  // Define node types with delete functionality
+  const WorkflowNodeWithDelete = (props: any) => (
+    <WorkflowNode {...props} onDelete={deleteNode} />
+  );
+
+  nodeTypes = {
+    workflowNode: WorkflowNodeWithDelete,
+  };
 
   // Automatically add selected tool to workflow
   useEffect(() => {
@@ -138,8 +207,13 @@ export const WorkflowDiagram: React.FC<WorkflowDiagramProps> = ({ selectedTool, 
   }, [selectedTool, setNodes, onToolAdded]);
 
   const onConnect = useCallback(
-    (params: Connection | Edge) => setEdges((eds) => addEdge(params, eds)),
-    [setEdges]
+    (params: Connection | Edge) => {
+      console.log('Connection attempt:', params);
+      const newEdges = addEdge(params, edges);
+      console.log('New edges after connection:', newEdges);
+      setEdges(newEdges);
+    },
+    [edges, setEdges]
   );
 
   const clearWorkflow = useCallback(() => {
@@ -171,6 +245,12 @@ export const WorkflowDiagram: React.FC<WorkflowDiagramProps> = ({ selectedTool, 
         nodeTypes={nodeTypes}
         fitView
         attributionPosition="bottom-left"
+        snapToGrid={false}
+        snapGrid={[15, 15]}
+        defaultEdgeOptions={{
+          style: { strokeWidth: 2, stroke: '#3182ce' },
+          type: 'smoothstep',
+        }}
       >
         <MiniMap
           nodeColor="#3182ce"

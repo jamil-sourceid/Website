@@ -4,6 +4,7 @@ import { motion, LazyMotion, domAnimation } from 'framer-motion'
 import { useState } from 'react'
 import { IntegrationTool } from '../data/integrationTools'
 import { IntegrationSearch } from '../components/IntegrationSearch'
+import { CrmAtsSearch } from '../components/CrmAtsSearch'
 import { WorkflowDiagram } from '../components/WorkflowDiagram'
 
 // Consistent text style to match navbar
@@ -112,9 +113,9 @@ const Home = () => {
               </Box>
             </Box>
 
-            <MotionText 
+            <MotionText
               fontSize={{ base: "md", sm: "lg", md: "xl" }}
-              color="text.secondary" 
+              color="text.secondary"
               maxW="2xl"
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
@@ -123,10 +124,10 @@ const Home = () => {
               lineHeight="1.6"
               {...textStyle}
             >
-              Transform your business with Text2Agent - our innovative platform that converts natural language into autonomous AI agents, enabling effortless automation of complex workflows.
+              Revolutionize your recruitment process with our pre-built workflow automations. Replace the limited integrations tab in your CRM/ATS with comprehensive, feature-rich automations that boost efficiency by 50% and increase candidate placements.
             </MotionText>
 
-            <MotionText 
+            <MotionText
               fontSize={{ base: "md", sm: "lg", md: "xl" }}
               color="brand.500"
               maxW="2xl"
@@ -137,11 +138,11 @@ const Home = () => {
               mt={{ base: 4, md: 6 }}
               {...boldTextStyle}
             >
-              Ready to create your first autonomous agent with simple text instructions?
+              Ready to replace your CRM integrations with powerful pre-built recruitment automations?
             </MotionText>
 
-            <MotionStack 
-              direction={{ base: 'column', sm: 'row' }} 
+            <MotionStack
+              direction={{ base: 'column', sm: 'row' }}
               gap={{ base: 3, md: 4 }}
               width={{ base: "100%", sm: "auto" }}
               initial={{ opacity: 0, y: 30 }}
@@ -152,7 +153,7 @@ const Home = () => {
               display="flex"
               flexWrap="nowrap"
             >
-              <Link to="/text2agent" style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
+              <Link to="/integrations" style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
                 <Button 
                   size={{ base: "md", sm: "lg" }} 
                   variant="unstyled" 
@@ -207,7 +208,7 @@ const Home = () => {
       </Box>
 
       {/* Workflow Builder Section */}
-      <Box py={{ base: 8, md: 12 }} bg="gray.50">
+      <Box pt={{ base: 16, md: 20 }} py={{ base: 8, md: 12 }} bg="gray.50">
         <Container maxW="7xl" px={{ base: 4, md: 6 }}>
           <MotionBox
             initial={{ opacity: 0, y: 20 }}
@@ -231,28 +232,60 @@ const Home = () => {
               textAlign="center"
               maxW="3xl"
               mx="auto"
+              mb={8}
               {...textStyle}
             >
-              Search for integration tools and drag them into your workflow to create automated processes.
-              Connect tools together to build powerful recruitment workflows.
+              Build powerful recruitment automations that surpass traditional CRM integrations. Select your CRM/ATS system and connect it with specialized recruitment tools to create workflows that increase efficiency by 50% and boost candidate placements.
+              Drag connections between tools by clicking and dragging from the blue circles on the sides of each tool node.
             </Text>
           </MotionBox>
 
-          <VStack spacing={8} w="full" align="stretch">
-            {/* Integration Search */}
-            <Box>
-              <Text
-                fontSize="xl"
-                fontWeight="bold"
-                color="gray.800"
-                mb={4}
-              >
-                Search Integration Tools
-              </Text>
-              <IntegrationSearch
-                onToolSelect={handleToolSelect}
-              />
-            </Box>
+                      <VStack spacing={8} w="full" align="stretch">
+                        {/* CRM/ATS Search */}
+                        <Box>
+                          <Text
+                            fontSize="xl"
+                            fontWeight="bold"
+                            color="gray.800"
+                            mb={4}
+                          >
+                            Select Your CRM/ATS System
+                          </Text>
+                          <Text
+                            fontSize="sm"
+                            color="gray.600"
+                            mb={4}
+                            {...textStyle}
+                          >
+                            Choose your current CRM/ATS system to build powerful recruitment automations that go beyond standard integrations
+                          </Text>
+                          <CrmAtsSearch
+                            onToolSelect={handleToolSelect}
+                          />
+                        </Box>
+
+                        {/* Integration Search */}
+                        <Box>
+                          <Text
+                            fontSize="xl"
+                            fontWeight="bold"
+                            color="gray.800"
+                            mb={4}
+                          >
+                            Add Recruitment Tools
+                          </Text>
+                          <Text
+                            fontSize="sm"
+                            color="gray.600"
+                            mb={4}
+                            {...textStyle}
+                          >
+                            Enhance your workflow with specialized recruitment tools like job boards, background check services, and communication platforms
+                          </Text>
+                          <IntegrationSearch
+                            onToolSelect={handleToolSelect}
+                          />
+                        </Box>
 
             {/* Workflow Diagram */}
             <Box>
@@ -262,7 +295,15 @@ const Home = () => {
                 color="gray.800"
                 mb={4}
               >
-                Workflow Canvas
+                Recruitment Automation Canvas
+              </Text>
+              <Text
+                fontSize="sm"
+                color="gray.600"
+                mb={4}
+                {...textStyle}
+              >
+                Connect your CRM/ATS with recruitment tools to create powerful automations that streamline your hiring process and increase placements
               </Text>
               <WorkflowDiagram
                 selectedTool={selectedTool}
@@ -297,9 +338,9 @@ const Home = () => {
                 px={{ base: 2, md: 0 }}
                 {...textStyle}
               >
-                Experience how Text2Agent can simplify your AI agent development through natural language instructions.
+                Discover how our pre-built recruitment automations can transform your hiring process with 50% increased efficiency and higher candidate placement rates.
               </MotionText>
-              <Link to="/text2agent" style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
+              <Link to="/integrations" style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
                 <Button
                   size={{ base: "md", md: "lg" }}
                   bg="black"
