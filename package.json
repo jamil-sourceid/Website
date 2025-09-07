@@ -32,6 +32,7 @@
     "@types/marked": "^6.0.0",
     "@types/node": "^22.13.1",
     "@types/react-helmet": "^6.1.11",
+    "@xyflow/react": "^12.8.4",
     "framer-motion": "^10.18.0",
     "gray-matter": "^4.0.3",
     "lottie-react": "^2.4.1",

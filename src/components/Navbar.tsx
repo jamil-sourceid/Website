@@ -94,6 +94,46 @@ const Navbar = () => {
           Text2Agent
         </Button>
       </Link>
+      <Link to="/integrations" onClick={isMobile ? onClose : undefined}>
+        <Button
+          variant="unstyled"
+          color={location.pathname === '/security' || location.pathname === '/knowledge' ? "white" : "#787878"}
+          position="relative"
+          overflow="hidden"
+          py={2}
+          px={4}
+          width={isMobile ? "full" : "auto"}
+          fontFamily="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+          fontWeight="normal"
+          fontSize="14px"
+          letterSpacing="0.2px"
+          _before={{
+            content: '""',
+            position: 'absolute',
+            width: '100%',
+            height: '2px',
+            bottom: 0,
+            left: 0,
+            background: 'brand.400',
+            transform: isActive('/integrations') ? 'scaleX(1)' : 'scaleX(0)',
+            transformOrigin: 'right',
+            transition: 'transform 0.3s ease',
+          }}
+          _hover={{
+            _before: {
+              transform: 'scaleX(1)',
+              transformOrigin: 'left',
+            },
+            cursor: "pointer"
+          }}
+          _focus={{
+            boxShadow: "none",
+            outline: "none"
+          }}
+        >
+          Integrations
+        </Button>
+      </Link>
       <Link to="/knowledge" onClick={isMobile ? onClose : undefined}>
         <Button
           variant="unstyled"

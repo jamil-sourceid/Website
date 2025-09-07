@@ -18,6 +18,7 @@ import ArticleView from './pages/ArticleView'
 import Contact from './pages/Contact'
 import Security from './pages/Security'
 import Knowledge from './pages/Knowledge'
+import Integrations from './pages/Integrations'
 
 function App() {
   // Custom domain doesn't need a basename
@@ -33,6 +34,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
           <Route path="/text2agent" element={<AIWorker />} />
+          <Route path="/integrations" element={<Integrations />} />
           <Route path="/articles" element={<Articles />} />
           <Route path="/article/:slug" element={<Article />} />
           <Route path="/article-view/:id" element={<ArticleView />} />
